@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Church Website and Member Platform
 
 This repository contains the standalone church website and authenticated member learning platform described in `PROJECT_PLAN.md`.
@@ -65,3 +66,6 @@ Vitest provides unit/integration infrastructure. Playwright is configured for de
 Playwright starts the development server automatically. When a server is already running, set `PLAYWRIGHT_EXTERNAL_SERVER=true` and optionally set `PLAYWRIGHT_BASE_URL` before running the test command.
 
 Pull requests must follow `.github/pull_request_template.md`. Sensitive files require independent and human review as described by `AI_COMPANY.md`. Production deployment is always human-approved.
+=======
+# church-website
+>>>>>>> 9508812f1bb986746edc22d0b783537187fd0a4a
