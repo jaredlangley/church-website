@@ -7,6 +7,7 @@ export default defineConfig({
     },
   },
   test: {
+    exclude: ['tests/e2e/**', 'node_modules/**', '.next/**'],
     environment: 'jsdom',
     setupFiles: ['./src/test/setup.ts'],
     pool: 'threads',
