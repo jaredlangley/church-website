@@ -1,0 +1,41 @@
+# Dependencies
+/node_modules/
+
+# Next.js
+/.next/
+/out/
+
+# Test output
+/coverage/
+/playwright-report/
+/test-results/
+/blob-report/
+
+# Supabase local state
+/supabase/.branches/
+/supabase/.temp/
+
+# Environment files (safe example remains tracked)
+.env
+.env.*
+!.env.example
+
+# Logs and debug output
+*.log
+npm-debug.log*
+
+# Editors and operating systems
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+
+# Generated TypeScript build state
+*.tsbuildinfo
+next-env.d.ts
+
+# Local working artifacts
+/work/
+/outputs/

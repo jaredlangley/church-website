@@ -1,0 +1,3 @@
+# Add verified GitHub users or teams before enabling required CODEOWNERS review.
+# Ownership responsibilities are authoritative in AI_COMPANY.md. Do not add
+# placeholder handles here because GitHub silently ignores unknown owners.

@@ -1,0 +1,2 @@
+-- Deterministic development-only seed data will be added with approved schema migrations.
+-- Never add production credentials, member data, or contact submissions to this file.
