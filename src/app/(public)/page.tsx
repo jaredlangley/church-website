@@ -4,14 +4,16 @@ import { Container } from '@/components/layout/Container';
 import { ButtonLink } from '@/components/ui/ButtonLink';
 import { PlaceholderNotice } from '@/components/ui/PlaceholderNotice';
 import { staticEventRepository } from '@/modules/events';
+import { staticPublicCourseRepository } from '@/modules/learning';
 import { serviceTimes, staticMinistryRepository } from '@/modules/public-site';
 import { staticSermonRepository } from '@/modules/sermons';
 
 export default async function HomePage() {
-  const [ministries, sermons, events] = await Promise.all([
+  const [ministries, sermons, events, courses] = await Promise.all([
     staticMinistryRepository.listFeatured(3),
     staticSermonRepository.listLatest(2),
     staticEventRepository.listFeatured(undefined, 2),
+    staticPublicCourseRepository.listFeatured(2),
   ]);
   const service = serviceTimes[0];
 
@@ -46,7 +48,10 @@ export default async function HomePage() {
               </ButtonLink>
             </div>
           </div>
-          <aside className="home-service-card" aria-label="Next Sunday service">
+          <aside
+            className="home-service-card"
+            aria-label="Sunday service summary"
+          >
             <p>Sunday gathering</p>
             <strong>{service?.startTime}</strong>
             <span>
@@ -84,7 +89,7 @@ export default async function HomePage() {
         <div className="home-story-image">
           <Image
             src="/images/brand/ecclesia-hero.png"
-            alt="Members of Ecclesia Kingdom Community gathering together"
+            alt=""
             fill
             sizes="(max-width: 900px) 100vw, 55vw"
             className="object-cover object-[68%_center]"
@@ -199,6 +204,42 @@ export default async function HomePage() {
               </article>
             ))}
           </div>
+        </Container>
+      </section>
+
+      <section className="home-courses">
+        <Container>
+          <div className="home-section-head">
+            <div>
+              <p className="home-kicker text-brand-primary">Grow in faith</p>
+              <h2>
+                Take your
+                <br />
+                next step.
+              </h2>
+            </div>
+            <p>
+              Explore simple pathways designed to help you build strong
+              foundations and grow alongside others.
+            </p>
+          </div>
+          <div className="home-course-grid">
+            {courses.map((course, index) => (
+              <article key={course.id}>
+                <span aria-hidden="true">0{index + 1}</span>
+                <h3>
+                  <Link href={`/courses/${course.slug}`}>{course.title}</Link>
+                </h3>
+                <p>{course.summary}</p>
+                <span className="home-course-link" aria-hidden="true">
+                  Explore course →
+                </span>
+              </article>
+            ))}
+          </div>
+          <ButtonLink className="mt-10" href="/courses" variant="secondary">
+            View all courses
+          </ButtonLink>
         </Container>
       </section>
 

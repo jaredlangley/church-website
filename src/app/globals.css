@@ -309,7 +309,8 @@ a {
 .home-sermons {
   padding: clamp(6rem, 11vw, 10rem) 0;
 }
-.home-sermons .home-section-head > p {
+.home-sermons .home-section-head > p,
+.home-courses .home-section-head > p {
   color: #6b7280;
 }
 .home-sermon-grid {
@@ -404,6 +405,62 @@ a {
   color: rgba(255, 255, 255, 0.75);
   line-height: 1.7;
 }
+.home-courses {
+  padding: clamp(6rem, 11vw, 10rem) 0;
+  background: #f4f6f7;
+}
+.home-courses .home-section-head h2 {
+  color: #1f2937;
+}
+.home-course-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+  margin-top: 5rem;
+}
+.home-course-grid article {
+  position: relative;
+  min-height: 24rem;
+  padding: clamp(2rem, 5vw, 4rem);
+  overflow: hidden;
+  border: 1px solid #d8dde0;
+  background: #fff;
+}
+.home-course-grid article > span:first-child {
+  color: #1597a8;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+}
+.home-course-grid h3 {
+  margin: 4rem 0 1.25rem;
+  font-family: Georgia, serif;
+  font-size: clamp(2.2rem, 4vw, 4rem);
+  line-height: 1;
+}
+.home-course-grid h3 a {
+  color: #1f2937;
+  text-decoration: none;
+}
+.home-course-grid h3 a::after {
+  position: absolute;
+  inset: 0;
+  content: '';
+}
+.home-course-grid article > p {
+  max-width: 32rem;
+  color: #6b7280;
+  line-height: 1.7;
+}
+.home-course-link {
+  position: absolute;
+  bottom: 2rem;
+  color: #1597a8;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
 .home-visit {
   padding: clamp(6rem, 12vw, 11rem) 0;
 }
@@ -474,6 +531,9 @@ a {
   .home-sermon-grid {
     grid-template-columns: 1fr;
   }
+  .home-course-grid {
+    grid-template-columns: 1fr;
+  }
   .home-event-list article {
     grid-template-columns: 1fr 2rem;
   }
@@ -491,7 +551,7 @@ a {
     padding-bottom: 15rem;
   }
   .home-title {
-    font-size: clamp(4rem, 20vw, 6rem);
+    font-size: clamp(3.6rem, 19vw, 6rem);
   }
   .home-service-card {
     left: 1rem;
