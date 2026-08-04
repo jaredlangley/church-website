@@ -1,0 +1,66 @@
+.shell {
+  min-height: 100vh;
+  padding: clamp(1rem, 5vw, 4rem);
+  background: #fafbfc;
+  color: #1f2937;
+}
+.header {
+  width: min(100%, 68rem);
+  margin: 0 auto 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.header a {
+  color: #126c78;
+  font-weight: 750;
+}
+.header p {
+  margin: 0.25rem 0;
+  color: #6b7280;
+}
+.card {
+  width: min(100%, 44rem);
+  margin: auto;
+  padding: clamp(1.5rem, 5vw, 3.5rem);
+  border-radius: 1.5rem;
+  background: #fff;
+  box-shadow: 0 20px 60px rgba(31, 41, 55, 0.08);
+}
+.card h1 {
+  font-size: clamp(2rem, 6vw, 3.75rem);
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+.card > p {
+  color: #6b7280;
+  line-height: 1.7;
+}
+.eyebrow {
+  color: #126c78 !important;
+  font-weight: 750;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.76rem;
+}
+.roles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1.5rem 0;
+}
+.roles span {
+  border-radius: 999px;
+  background: #e5f7f8;
+  color: #115863;
+  padding: 0.4rem 0.75rem;
+  font-size: 0.85rem;
+  text-transform: capitalize;
+}
+@media (max-width: 32rem) {
+  .header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

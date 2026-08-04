@@ -34,7 +34,17 @@ Stop for human review before implementation.
 
 These files define responsibilities and workflow. They do not automatically create independent running agents. Codex must be instructed to use the appropriate role file for each task, or later connected to an orchestration system that assigns the roles automatically.
 
-
 ## Entry Point
 
 Start every major request by instructing Codex to act as `ai/CEO.md`. The CEO will delegate work through the AI Delivery Director rather than performing specialist work directly.
+
+## Version 3 additions
+
+- Chief Creative Director role.
+- Owner-only AI Company Console governance.
+- Orchestration workflow, routing, reporting, delegation, and approval rules.
+- Clear separation between `/company`, `/admin`, and `/account`.
+
+## Important limitation
+
+These Markdown files define the company and make its roles available to Codex. They do not themselves run multiple simultaneous agents or create the live dashboard. The next build phase must implement an orchestrator and Owner-only console that reads these files and invokes the roles.

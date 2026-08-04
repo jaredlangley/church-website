@@ -1,71 +1,450 @@
-<<<<<<< HEAD
-# Church Website and Member Platform
+# ⛪ Church Website & AI Company
 
-This repository contains the standalone church website and authenticated member learning platform described in `PROJECT_PLAN.md`.
+> **An enterprise-grade Church Management Platform built with Next.js, Supabase, and an AI-powered Software Company Console.**
 
-The repository currently contains the Phase 1 engineering foundation only. Product features, authentication flows, domain tables, RLS policies, Storage policies, and public/member/admin pages have not been implemented.
+---
 
-## Governing documents
+![Next.js](https://img.shields.io/badge/Next.js-16-black?logo=next.js)
+![TypeScript](https://img.shields.io/badge/TypeScript-Strict-blue?logo=typescript)
+![Supabase](https://img.shields.io/badge/Supabase-Local-success?logo=supabase)
+![Authentication](https://img.shields.io/badge/Authentication-Completed-brightgreen)
+![AI Company](https://img.shields.io/badge/AI%20Company-Stage%20A-orange)
+![Stage B](https://img.shields.io/badge/Stage%20B-Foundation%20Ready-blue)
 
-Every contributor and AI coding agent must read these before changing the repository:
+---
 
-1. `PROJECT_PLAN.md` — approved product scope and architecture.
-2. `PROJECT_RULES.md` — mandatory engineering and security rules.
-3. `AI_COMPANY.md` — ownership, workflow, review, approval, and escalation.
+# Overview
 
-## Requirements
+This repository contains the complete development platform for a modern church website together with an AI-powered software company that will eventually design, build, review and maintain the application.
 
-- Node.js 24.x
-- npm 11.x
-- Docker-compatible runtime for local Supabase
-- Supabase CLI, installed as a project development dependency
+The project consists of four major systems:
 
-## Local setup
+- 🌐 Public Church Website
+- 🔐 Secure Authentication Platform
+- 🏢 AI Company Console
+- 🤖 Stage B AI Orchestration Foundation
 
-1. Run `npm ci`.
-2. Copy `.env.example` to `.env.local` and replace placeholders with credentials for an approved non-production Supabase project.
-3. Run `npm run dev`.
+The AI Company currently operates as a **simulation prototype** and **does not execute real AI agents**.
 
-Never use production credentials or personal data locally. Environment files other than `.env.example` are ignored by Git.
+---
 
-## Commands
+# Current Project Status
 
-| Command                 | Purpose                                      |
-| ----------------------- | -------------------------------------------- |
-| `npm run dev`           | Start the Next.js development server         |
-| `npm run build`         | Create a production build                    |
-| `npm run lint`          | Run ESLint with zero warnings allowed        |
-| `npm run format:check`  | Verify Prettier formatting                   |
-| `npm run typecheck`     | Run strict TypeScript checking               |
-| `npm run test`          | Run Vitest                                   |
-| `npm run test:coverage` | Run Vitest with coverage                     |
-| `npm run test:e2e`      | Run Playwright tests                         |
-| `npm run db:start`      | Start local Supabase                         |
-| `npm run db:stop`       | Stop local Supabase                          |
-| `npm run db:reset`      | Replay migrations and seed locally           |
-| `npm run db:lint`       | Lint the local PostgreSQL schema             |
-| `npm run db:types`      | Regenerate TypeScript database types locally |
-| `npm run verify`        | Run the primary local quality checks         |
+| Feature | Status |
+|---------|--------|
+| Public Website | ✅ Complete |
+| Authentication | ✅ Complete |
+| Local Supabase | ✅ Verified |
+| Database Security | ✅ Verified |
+| Stage A AI Company | ✅ Complete |
+| View Changes Review Centre | ✅ Complete |
+| Stage B Foundation | ✅ Complete |
 
-## Architecture
+## Currently In Progress
 
-The project is a modular monolith. Route composition belongs in `src/app`; domain behavior belongs in `src/modules`; shared domain-neutral UI belongs in `src/components`; shared infrastructure belongs in `src/lib`; database changes belong in `supabase/migrations`; browser journeys belong in `tests/e2e`.
+- ⏳ Owner Authentication
+- ⏳ Persistent Company Memory
+- ⏳ Real AI Orchestration
+- ⏳ GitHub Execution
+- ⏳ Production Deployment
 
-Server Components are the default. Authorization must ultimately be enforced by trusted server logic and PostgreSQL Row Level Security. Middleware or UI visibility is never an authorization boundary.
+---
 
-## Supabase
+# Technology Stack
 
-The scaffold includes browser and server client factories and an empty generated-type boundary. Authentication proxy/session refresh, domain schema, RLS, Storage buckets/policies, and service-role access are intentionally deferred to their approved implementation phases.
+## Frontend
 
-Schema changes must be reviewed migrations. After a migration, run the local reset/lint commands, regenerate database types, and commit the resulting migration and generated types together.
+- Next.js
+- React
+- TypeScript
+- App Router
 
-## Testing and delivery
+## Backend
 
-Vitest provides unit/integration infrastructure. Playwright is configured for desktop and mobile browser projects. CI currently permits empty suites because no features exist; feature work must add proportionate tests and may tighten that setting once the first tests land.
+- Supabase
+- PostgreSQL
+- Row Level Security (RLS)
 
-Playwright starts the development server automatically. When a server is already running, set `PLAYWRIGHT_EXTERNAL_SERVER=true` and optionally set `PLAYWRIGHT_BASE_URL` before running the test command.
+## Development
 
-Pull requests must follow `.github/pull_request_template.md`. Sensitive files require independent and human review as described by `AI_COMPANY.md`. Production deployment is always human-approved.
-=======
-# church-website
->>>>>>> 9508812f1bb986746edc22d0b783537187fd0a4a
+- ESLint
+- Vitest
+- Playwright
+- Docker Desktop
+- Supabase CLI
+
+---
+
+# Repository Structure
+
+```text
+src/
+    app/
+    components/
+    modules/
+    lib/
+
+ai/
+    AI_COMPANY.md
+    executives/
+    departments/
+
+supabase/
+    migrations/
+    tests/
+
+docs/
+    adr/
+    runbooks/
+    security/
+```
+
+---
+
+# AI Company
+
+The AI Company is the heart of this repository.
+
+It simulates a complete software company including:
+
+- CEO
+- Delivery Director
+- Chief Architect
+- Product Team
+- Platform Team
+- Security
+- QA
+- DevOps
+
+The Owner interacts with the company through:
+
+```
+/company
+```
+
+Current capabilities:
+
+- Dashboard
+- Employee Pages
+- Activity Feed
+- Conversations
+- View Changes
+- Review Centre
+- Company Statistics
+- Simulated Workflow
+
+Everything is currently simulated.
+
+No real AI agents execute work.
+
+---
+
+# AI Company Roadmap
+
+## Stage A
+
+✅ Company Dashboard
+
+✅ Employee Pages
+
+✅ Simulated Workflow
+
+✅ View Changes
+
+✅ Review Centre
+
+---
+
+## Stage B
+
+⬜ Owner Authentication
+
+⬜ Persistent Storage
+
+⬜ Real AI Orchestration
+
+⬜ GitHub Integration
+
+⬜ Real View Changes
+
+⬜ Company Memory
+
+⬜ Audit History
+
+⬜ Cost Tracking
+
+---
+
+# Authentication
+
+Feature 1 Authentication is fully implemented.
+
+Included:
+
+- Registration
+- Login
+- Logout
+- Email Verification
+- Password Reset
+- Session Refresh
+- Protected Routes
+- Profile Management
+- Account Suspension
+- Role Authorization
+
+Roles:
+
+- Member
+- Course Leader
+- Administrator
+
+Owner MFA remains a production requirement before the AI Company may execute privileged operations.
+
+---
+
+# Local Development
+
+Install dependencies
+
+```bash
+npm install
+```
+
+Start development
+
+```bash
+npm run dev
+```
+
+The application is available at:
+
+```
+http://localhost:3000
+```
+
+AI Company Console
+
+```
+http://localhost:3000/company
+```
+
+---
+
+# Local Supabase
+
+Start Supabase
+
+```bash
+npm run db:start
+```
+
+Reset database
+
+```bash
+npm run db:reset
+```
+
+Schema lint
+
+```bash
+npm run db:lint
+```
+
+Generate database types
+
+```bash
+npm run db:types
+```
+
+Database security tests
+
+```bash
+npm run db:test
+```
+
+Supabase Studio
+
+```
+http://127.0.0.1:54323
+```
+
+---
+
+# Testing
+
+Run Vitest
+
+```bash
+npm test
+```
+
+Run ESLint
+
+```bash
+npm run lint
+```
+
+Production Build
+
+```bash
+npm run build
+```
+
+The project also includes:
+
+- Database Tests
+- Authentication Tests
+- Playwright Tests
+
+---
+
+# Security
+
+Security principles include:
+
+- Server-side authorization
+- Row Level Security
+- Role-based authorization
+- Audit logging
+- Protected Administrator operations
+- Last Administrator protection
+- Safe redirects
+- Session validation
+
+---
+
+# AI Company Principles
+
+The AI Company follows these rules:
+
+- No silent approvals
+- No direct production publishing
+- Merge and Publish are separate
+- Maximum three repair attempts
+- Human approval gates
+- Append-only audit evidence
+- Provider-neutral architecture
+
+---
+
+# Development Workflow
+
+```text
+Owner
+
+↓
+
+CEO
+
+↓
+
+Delivery Director
+
+↓
+
+Architecture Review
+
+↓
+
+Engineering
+
+↓
+
+Security
+
+↓
+
+QA
+
+↓
+
+View Changes
+
+↓
+
+Owner Approval
+
+↓
+
+Merge
+
+↓
+
+Publish
+```
+
+---
+
+# Current Limitations
+
+The following features are intentionally **not implemented** yet:
+
+- OpenAI integration
+- GitHub execution
+- Persistent orchestration
+- Owner MFA
+- Production deployment
+- Real AI agents
+
+The AI Company remains a local simulation until Stage B is completed.
+
+---
+
+# Important Documents
+
+Every contributor (human or AI) must read:
+
+```
+PROJECT_PLAN.md
+PROJECT_RULES.md
+AI_COMPANY.md
+```
+
+before making changes.
+
+---
+
+# Deployment
+
+Production deployment has **not yet been approved**.
+
+Before deployment:
+
+- Owner MFA
+- Authentication verification
+- Stage B completion
+- Security review
+- Production secrets
+- Domain configuration
+
+must all be completed.
+
+---
+
+# Future Vision
+
+The long-term vision is to create a complete AI-powered software company capable of:
+
+- Planning projects
+- Building features
+- Running tests
+- Reviewing changes
+- Creating pull requests
+- Maintaining architecture
+- Learning from previous projects
+
+The Church Website is the company's first project.
+
+Future projects will reuse the same AI Company.
+
+---
+
+# License
+
+This project is currently private.
+
+A production license will be added before public release.
+
+---
+
+© 2026 Church Website & AI Company Project

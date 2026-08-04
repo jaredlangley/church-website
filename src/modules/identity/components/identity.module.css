@@ -1,0 +1,85 @@
+.form {
+  display: grid;
+  gap: 1.15rem;
+  margin-top: 2rem;
+}
+.field {
+  display: grid;
+  gap: 0.45rem;
+}
+.field label {
+  color: #1f2937;
+  font-weight: 650;
+}
+.field input {
+  min-height: 3rem;
+  border: 1px solid #b8c2cc;
+  border-radius: 0.75rem;
+  background: #fff;
+  color: #1f2937;
+  padding: 0.75rem 0.9rem;
+  font: inherit;
+}
+.field input:focus-visible,
+.submit:focus-visible,
+.secondaryButton:focus-visible,
+.textLink:focus-visible {
+  outline: 3px solid #1597a8;
+  outline-offset: 3px;
+}
+.field input[aria-invalid='true'] {
+  border-color: #a52020;
+}
+.help {
+  color: #6b7280;
+  font-size: 0.9rem;
+}
+.fieldError {
+  color: #8b1717;
+  font-size: 0.9rem;
+}
+.errorSummary,
+.success {
+  border-radius: 0.8rem;
+  padding: 1rem;
+}
+.errorSummary {
+  background: #fff0f0;
+  color: #781616;
+  border: 1px solid #e1a4a4;
+}
+.success {
+  background: #ecfbf8;
+  color: #11554d;
+  border: 1px solid #8ac9bf;
+}
+.submit,
+.secondaryButton {
+  min-height: 3rem;
+  border: 0;
+  border-radius: 999px;
+  padding: 0.75rem 1.25rem;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.submit {
+  background: #1597a8;
+  color: #fff;
+}
+.submit:hover {
+  background: #0f7f8e;
+}
+.submit:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+.secondaryButton {
+  background: #1f2937;
+  color: #fff;
+}
+.textLink {
+  width: max-content;
+  color: #126c78;
+  font-weight: 650;
+}

@@ -329,27 +329,27 @@ Production deployment, DNS changes, live key rotation, and production data chang
 
 An individual AI session MUST declare its active role(s), task, permitted scope, inputs, expected outputs, and required reviewers before making changes. It MUST use the least authority needed.
 
-| Role | Primary output | Mandatory reviewer(s) |
-|---|---|---|
-| Delivery Director | Task brief, sequence, risk/blocker log | Product Owner for scope; relevant leads |
-| Solution Architect | Design/ADR, module/API boundary | Chief Architect; Human Technical Approver for material decisions |
-| Product Analyst | Acceptance criteria, journey, content requirements | Product Owner; UX/Accessibility |
-| UX/UI Engineer | Wireframe/design-system implementation specification | Accessibility Specialist; Product Owner |
-| Accessibility Specialist | WCAG review and test evidence | Product/Experience lead; Quality |
-| Next.js Platform Engineer | Platform and framework implementation | Architect; Quality; Security if boundary-sensitive |
-| Database Engineer | Migration, constraints, indexes, functions | Supabase/RLS Engineer; Human Technical Approver |
-| Supabase/RLS Engineer | Policies, helpers, policy tests | Security; Database Engineer; Human Technical Approver |
-| Identity & Authorization Engineer | Auth lifecycle and authorization services | Security; Supabase/RLS; Human Technical Approver |
-| Public Website Engineer | Public pages/components | UX/Accessibility; Quality |
-| Member Learning Engineer | Enrolment/lesson/progress implementation | Data/Identity; Security; Quality |
-| Administration Engineer | Privileged admin/course-leader tooling | Data/Identity; Security; Quality |
-| Application Security Engineer | Threat review/findings/control verification | Human Security & Privacy Approver for risk acceptance |
-| Privacy Analyst | Data map, minimization, retention review | Product Owner; Human Security & Privacy Approver |
-| Test Engineer | Unit/integration/e2e evidence | Independent implementation owner; Quality lead |
-| Performance Engineer | Budgets, measurements, regression report | Platform; Quality |
-| CI/CD Engineer | Pipeline/environment configuration | Security; Human Technical Approver |
-| Release Engineer | Release plan, checks, smoke evidence | Human Release Approver |
-| Documentation Lead | ADR/runbook/README/task record | Relevant domain owner |
+| Role                              | Primary output                                       | Mandatory reviewer(s)                                            |
+| --------------------------------- | ---------------------------------------------------- | ---------------------------------------------------------------- |
+| Delivery Director                 | Task brief, sequence, risk/blocker log               | Product Owner for scope; relevant leads                          |
+| Solution Architect                | Design/ADR, module/API boundary                      | Chief Architect; Human Technical Approver for material decisions |
+| Product Analyst                   | Acceptance criteria, journey, content requirements   | Product Owner; UX/Accessibility                                  |
+| UX/UI Engineer                    | Wireframe/design-system implementation specification | Accessibility Specialist; Product Owner                          |
+| Accessibility Specialist          | WCAG review and test evidence                        | Product/Experience lead; Quality                                 |
+| Next.js Platform Engineer         | Platform and framework implementation                | Architect; Quality; Security if boundary-sensitive               |
+| Database Engineer                 | Migration, constraints, indexes, functions           | Supabase/RLS Engineer; Human Technical Approver                  |
+| Supabase/RLS Engineer             | Policies, helpers, policy tests                      | Security; Database Engineer; Human Technical Approver            |
+| Identity & Authorization Engineer | Auth lifecycle and authorization services            | Security; Supabase/RLS; Human Technical Approver                 |
+| Public Website Engineer           | Public pages/components                              | UX/Accessibility; Quality                                        |
+| Member Learning Engineer          | Enrolment/lesson/progress implementation             | Data/Identity; Security; Quality                                 |
+| Administration Engineer           | Privileged admin/course-leader tooling               | Data/Identity; Security; Quality                                 |
+| Application Security Engineer     | Threat review/findings/control verification          | Human Security & Privacy Approver for risk acceptance            |
+| Privacy Analyst                   | Data map, minimization, retention review             | Product Owner; Human Security & Privacy Approver                 |
+| Test Engineer                     | Unit/integration/e2e evidence                        | Independent implementation owner; Quality lead                   |
+| Performance Engineer              | Budgets, measurements, regression report             | Platform; Quality                                                |
+| CI/CD Engineer                    | Pipeline/environment configuration                   | Security; Human Technical Approver                               |
+| Release Engineer                  | Release plan, checks, smoke evidence                 | Human Release Approver                                           |
+| Documentation Lead                | ADR/runbook/README/task record                       | Relevant domain owner                                            |
 
 ### 6.1 Incompatible duties
 
@@ -367,37 +367,37 @@ If team capacity is limited, the work MUST pause for an independent agent or hum
 
 Ownership means responsibility to review and maintain; it does not grant unrestricted permission or override task scope. Any cross-owned change requires consultation with all affected owners.
 
-| Path / artifact | Accountable AI owner | Required consultation/review |
-|---|---|---|
-| `PROJECT_PLAN.md` | Program & Documentation Lead | Product Owner; Chief Architect; Security for relevant sections |
-| `PROJECT_RULES.md` | Chief Architect | All department leads; Human Technical Approver |
-| `AI_COMPANY.md` | AI Delivery Director | Program Lead; Chief Architect; Product Owner |
-| `README.md` | Program & Documentation Lead | Platform, Data, Quality, Operations |
-| `SECURITY.md` | Security Department | Operations; Human Security & Privacy Approver |
-| `docs/adr/` | Architecture Department | Affected departments; Human Technical Approver |
-| `docs/runbooks/` | Operations Department | Security, Data, affected service owner |
-| `.github/workflows/` | DevOps/Release Department | Quality, Security, Human Technical Approver |
-| `src/app/(public)/` | Public Website Engineering | Product/UX, Accessibility, Quality |
-| `src/app/(auth)/` | Identity Engineering | Security, Accessibility, Quality |
-| `src/app/(member)/` | Member Learning Engineering | Identity/Data, Product/UX, Quality |
-| `src/app/(admin)/` | Administration Engineering | Identity/Data, Security, Accessibility, Quality |
-| `src/app/api/` | Relevant domain + Platform | Security, Data, Quality |
-| `src/modules/identity/` | Identity Engineering | Supabase/RLS, Security, Quality |
-| `src/modules/members/` | Member Learning Engineering | Identity, Privacy, Quality |
-| `src/modules/learning/` | Member Learning Engineering | Data, Security, Product, Quality |
-| `src/modules/events/` | Administration Engineering | Public Website, Product, Quality |
-| `src/modules/contact/` | Public Website Engineering | Privacy, Security, Operations, Quality |
-| `src/modules/administration/` | Administration Engineering | Identity/Data, Security, Quality |
-| `src/components/` | Product & Experience Department | Platform, Accessibility, consuming domains |
-| `src/lib/supabase/` | Data/Supabase Department | Platform, Security |
-| `src/lib/validation/` | Architecture & Platform | Relevant domain, Security |
-| `src/lib/security/` | Security Department | Platform, Identity, Quality |
-| `src/lib/observability/` | Operations Department | Security/Privacy, Platform |
-| `supabase/migrations/` | Database Engineering | Supabase/RLS, Security, Human Technical Approver |
-| `supabase/seed.sql` | Database Engineering | Quality, Security/Privacy |
-| Co-located tests / `src/test/` | Quality + relevant domain | Independent reviewer |
-| `tests/e2e/` | Quality Engineering | Product, Accessibility, Security for critical journeys |
-| `.env.example` | Platform/Operations | Security; relevant service owner |
+| Path / artifact                | Accountable AI owner            | Required consultation/review                                   |
+| ------------------------------ | ------------------------------- | -------------------------------------------------------------- |
+| `PROJECT_PLAN.md`              | Program & Documentation Lead    | Product Owner; Chief Architect; Security for relevant sections |
+| `PROJECT_RULES.md`             | Chief Architect                 | All department leads; Human Technical Approver                 |
+| `AI_COMPANY.md`                | AI Delivery Director            | Program Lead; Chief Architect; Product Owner                   |
+| `README.md`                    | Program & Documentation Lead    | Platform, Data, Quality, Operations                            |
+| `SECURITY.md`                  | Security Department             | Operations; Human Security & Privacy Approver                  |
+| `docs/adr/`                    | Architecture Department         | Affected departments; Human Technical Approver                 |
+| `docs/runbooks/`               | Operations Department           | Security, Data, affected service owner                         |
+| `.github/workflows/`           | DevOps/Release Department       | Quality, Security, Human Technical Approver                    |
+| `src/app/(public)/`            | Public Website Engineering      | Product/UX, Accessibility, Quality                             |
+| `src/app/(auth)/`              | Identity Engineering            | Security, Accessibility, Quality                               |
+| `src/app/(member)/`            | Member Learning Engineering     | Identity/Data, Product/UX, Quality                             |
+| `src/app/(admin)/`             | Administration Engineering      | Identity/Data, Security, Accessibility, Quality                |
+| `src/app/api/`                 | Relevant domain + Platform      | Security, Data, Quality                                        |
+| `src/modules/identity/`        | Identity Engineering            | Supabase/RLS, Security, Quality                                |
+| `src/modules/members/`         | Member Learning Engineering     | Identity, Privacy, Quality                                     |
+| `src/modules/learning/`        | Member Learning Engineering     | Data, Security, Product, Quality                               |
+| `src/modules/events/`          | Administration Engineering      | Public Website, Product, Quality                               |
+| `src/modules/contact/`         | Public Website Engineering      | Privacy, Security, Operations, Quality                         |
+| `src/modules/administration/`  | Administration Engineering      | Identity/Data, Security, Quality                               |
+| `src/components/`              | Product & Experience Department | Platform, Accessibility, consuming domains                     |
+| `src/lib/supabase/`            | Data/Supabase Department        | Platform, Security                                             |
+| `src/lib/validation/`          | Architecture & Platform         | Relevant domain, Security                                      |
+| `src/lib/security/`            | Security Department             | Platform, Identity, Quality                                    |
+| `src/lib/observability/`       | Operations Department           | Security/Privacy, Platform                                     |
+| `supabase/migrations/`         | Database Engineering            | Supabase/RLS, Security, Human Technical Approver               |
+| `supabase/seed.sql`            | Database Engineering            | Quality, Security/Privacy                                      |
+| Co-located tests / `src/test/` | Quality + relevant domain       | Independent reviewer                                           |
+| `tests/e2e/`                   | Quality Engineering             | Product, Accessibility, Security for critical journeys         |
+| `.env.example`                 | Platform/Operations             | Security; relevant service owner                               |
 
 ### 7.1 Ownership rules
 
@@ -664,18 +664,18 @@ Requires:
 
 ### 10.2 Approval matrix
 
-| Change | AI reviews | Required human approval |
-|---|---|---|
-| Scope, role, workflow, or product-policy change | Product, Architecture, Security as relevant | Project Sponsor / Product Owner |
-| Material architecture or new runtime dependency | Architecture, Security, Operations | Human Technical Approver |
-| Database schema/migration | Database, Supabase/RLS, Quality, Security if sensitive | Human Technical Approver |
-| RLS, Storage, privileged DB function | Supabase/RLS, Security, Quality | Human Technical + Security & Privacy Approvers |
-| Authentication/authorization/account status | Identity, Security, Quality | Human Technical + Security & Privacy Approvers |
-| Personal data, contact retention, deletion/anonymization | Privacy, Security, Data, Product | Product Owner + Security & Privacy Approver |
-| Public/member UI behavior | Product/UX, Accessibility, Quality | Product Owner or delegate |
-| CI/CD, environments, secrets | Operations, Security, Quality | Human Technical Approver |
-| Production deploy/migration/DNS/key rotation | Operations, Security, affected domain | Human Release Approver; others as applicable |
-| Critical/high risk acceptance | Security recommendation only | Human Security & Privacy Approver |
+| Change                                                   | AI reviews                                             | Required human approval                        |
+| -------------------------------------------------------- | ------------------------------------------------------ | ---------------------------------------------- |
+| Scope, role, workflow, or product-policy change          | Product, Architecture, Security as relevant            | Project Sponsor / Product Owner                |
+| Material architecture or new runtime dependency          | Architecture, Security, Operations                     | Human Technical Approver                       |
+| Database schema/migration                                | Database, Supabase/RLS, Quality, Security if sensitive | Human Technical Approver                       |
+| RLS, Storage, privileged DB function                     | Supabase/RLS, Security, Quality                        | Human Technical + Security & Privacy Approvers |
+| Authentication/authorization/account status              | Identity, Security, Quality                            | Human Technical + Security & Privacy Approvers |
+| Personal data, contact retention, deletion/anonymization | Privacy, Security, Data, Product                       | Product Owner + Security & Privacy Approver    |
+| Public/member UI behavior                                | Product/UX, Accessibility, Quality                     | Product Owner or delegate                      |
+| CI/CD, environments, secrets                             | Operations, Security, Quality                          | Human Technical Approver                       |
+| Production deploy/migration/DNS/key rotation             | Operations, Security, affected domain                  | Human Release Approver; others as applicable   |
+| Critical/high risk acceptance                            | Security recommendation only                           | Human Security & Privacy Approver              |
 
 ### 10.3 Approval integrity
 
@@ -837,3 +837,18 @@ It may describe Version 1 as **release-ready** only when the release Definition 
 
 AI departments can recommend completion and provide evidence. Only authorized humans can approve product acceptance, risk acceptance, merge, production release, and final handover.
 
+## Owner-only AI Company Console
+
+The future AI Company Console is reserved for the designated Human Owner.
+
+Website administrators, content editors, course leaders, and members MUST NOT inherit access to the console merely from their normal website role.
+
+The console must use a dedicated database-authoritative Owner capability, server-side checks on every route and action, audit logs, reauthentication for consequential actions, and MFA before production use.
+
+The console is separate from ordinary website management:
+
+- `/company` — Owner-only AI development console.
+- `/admin` — Authorized staff website-management dashboard.
+- `/account` — Normal member account area.
+
+The detailed policy is defined in `ai/governance/owner-only-console-policy.md`.

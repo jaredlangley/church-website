@@ -29,7 +29,7 @@ export function SiteNavigation({
       <button
         ref={buttonRef}
         type="button"
-        className="rounded-md border border-white/30 px-3 py-2 text-sm font-bold text-white lg:hidden"
+        className="min-h-11 rounded-full border border-white/30 px-4 py-2 text-xs font-bold tracking-[.16em] text-white uppercase lg:hidden"
         aria-expanded={open}
         aria-controls="primary-menu"
         onClick={() => setOpen((value) => !value)}
@@ -38,7 +38,7 @@ export function SiteNavigation({
       </button>
       <ul
         id="primary-menu"
-        className={`${open ? 'flex' : 'hidden'} bg-forest absolute inset-x-0 top-full flex-col gap-1 border-t border-white/15 p-5 shadow-xl lg:static lg:flex lg:flex-row lg:flex-wrap lg:items-center lg:justify-end lg:border-0 lg:p-0 lg:shadow-none`}
+        className={`${open ? 'flex' : 'hidden'} bg-forest absolute inset-x-0 top-full flex-col gap-1 border-t border-white/15 p-5 shadow-2xl lg:static lg:flex lg:flex-row lg:flex-wrap lg:items-center lg:justify-end lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none`}
       >
         {items.map((item) => (
           <li key={item.href}>
@@ -46,7 +46,7 @@ export function SiteNavigation({
               href={item.href}
               onClick={() => setOpen(false)}
               aria-current={isCurrent(item.href) ? 'page' : undefined}
-              className={`block rounded-md px-3 py-2 text-sm font-semibold transition-colors hover:bg-white/10 hover:text-white ${isCurrent(item.href) ? 'bg-white/10 text-white' : 'text-white/80'}`}
+              className={`after:bg-brand-primary relative block rounded-full px-3 py-2 text-[13px] font-semibold transition-colors after:absolute after:inset-x-3 after:bottom-1 after:h-px after:origin-left after:scale-x-0 after:transition-transform hover:text-white hover:after:scale-x-100 ${isCurrent(item.href) ? 'text-white after:scale-x-100' : 'text-white/70'}`}
             >
               {item.label}
             </Link>

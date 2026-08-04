@@ -62,3 +62,4 @@ jobs:
         run: npx supabase start -x studio,imgproxy,edge-runtime,logflare,vector,supavisor
       - run: npm run db:reset
       - run: npm run db:lint
+      - run: npm run db:test

@@ -5,7 +5,7 @@ test('primary journeys are available without authentication', async ({
 }) => {
   await page.goto('/');
   await expect(page.getByRole('heading', { level: 1 })).toContainText(
-    'A place to belong',
+    'A place to belong.',
   );
   await page
     .getByRole('link', { name: 'Plan your visit', exact: true })

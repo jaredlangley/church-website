@@ -3,14 +3,16 @@ import './globals.css';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://church.example'),
-  title: { default: 'Your Church Name', template: '%s | Your Church Name' },
-  description:
-    'A welcoming church community website. Approved church description coming soon.',
+  title: {
+    default: 'Ecclesia Kingdom Community',
+    template: '%s | Ecclesia Kingdom Community',
+  },
+  description: 'Prepared for Eternity — on Earth as it is in Heaven.',
   robots: { index: false, follow: false },
 };
 export const viewport: Viewport = {
   colorScheme: 'light',
-  themeColor: '#173f3a',
+  themeColor: '#1597A8',
 };
 export default function RootLayout({
   children,

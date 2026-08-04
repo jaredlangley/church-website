@@ -1,15 +1,12 @@
+import Image from 'next/image';
+import Link from 'next/link';
 import { Container } from '@/components/layout/Container';
 import { ButtonLink } from '@/components/ui/ButtonLink';
-import { ListingCard } from '@/components/ui/ListingCard';
 import { PlaceholderNotice } from '@/components/ui/PlaceholderNotice';
-import { SectionHeading } from '@/components/ui/SectionHeading';
 import { staticEventRepository } from '@/modules/events';
-import {
-  serviceTimes,
-  siteSettings,
-  staticMinistryRepository,
-} from '@/modules/public-site';
+import { serviceTimes, staticMinistryRepository } from '@/modules/public-site';
 import { staticSermonRepository } from '@/modules/sermons';
+
 export default async function HomePage() {
   const [ministries, sermons, events] = await Promise.all([
     staticMinistryRepository.listFeatured(3),
@@ -17,101 +14,231 @@ export default async function HomePage() {
     staticEventRepository.listFeatured(undefined, 2),
   ]);
   const service = serviceTimes[0];
+
   return (
     <>
-      <section className="surface-grid bg-forest py-24 text-white sm:py-32">
+      <section className="home-hero">
+        <Image
+          src="/images/brand/ecclesia-hero.png"
+          alt=""
+          fill
+          priority
+          quality={86}
+          sizes="100vw"
+          className="home-hero-image"
+        />
+        <div className="home-hero-shade" />
+        <Container className="home-hero-inner">
+          <div className="home-hero-copy">
+            <p className="home-kicker reveal-up">
+              Ecclesia Kingdom Community · Cape Town
+            </p>
+            <h1 className="home-title reveal-up">
+              A place to <em>belong.</em>
+            </h1>
+            <p className="home-intro reveal-up-delay">
+              Prepared for Eternity. On Earth as it is in Heaven.
+            </p>
+            <div className="reveal-up-delay mt-10 flex flex-wrap gap-4">
+              <ButtonLink href="/plan-your-visit">Plan your visit</ButtonLink>
+              <ButtonLink href="/about" variant="light">
+                Discover our story
+              </ButtonLink>
+            </div>
+          </div>
+          <aside className="home-service-card" aria-label="Next Sunday service">
+            <p>Sunday gathering</p>
+            <strong>{service?.startTime}</strong>
+            <span>
+              {service?.locationName}
+              <br />
+              Klipfontein Road, Athlone
+            </span>
+            <Link href="/service-times">
+              Service details <span aria-hidden="true">↗</span>
+            </Link>
+          </aside>
+        </Container>
+        <a className="home-scroll" href="#welcome">
+          <span>Discover Ecclesia</span>
+          <i aria-hidden="true" />
+        </a>
+      </section>
+
+      <section id="welcome" className="home-manifesto">
         <Container>
-          <p className="text-gold text-sm font-bold tracking-[.24em] uppercase">
-            Welcome
+          <p className="home-kicker text-brand-primary">You are welcome here</p>
+          <h2>
+            Faith for every day.
+            <br />
+            <span>Community for every season.</span>
+          </h2>
+          <p>
+            We are a multicultural church growing together in worship, purpose
+            and a life shaped by the Father.
           </p>
-          <h1 className="display-title mt-5 max-w-4xl text-6xl leading-none font-bold text-balance sm:text-7xl lg:text-8xl">
-            A place to belong, believe and grow.
-          </h1>
-          <p className="mt-7 max-w-2xl text-lg leading-8 text-white/75">
-            {siteSettings.description}
+        </Container>
+      </section>
+
+      <section className="home-story">
+        <div className="home-story-image">
+          <Image
+            src="/images/brand/ecclesia-hero.png"
+            alt="Members of Ecclesia Kingdom Community gathering together"
+            fill
+            sizes="(max-width: 900px) 100vw, 55vw"
+            className="object-cover object-[68%_center]"
+          />
+        </div>
+        <div className="home-story-copy">
+          <p className="home-kicker">This is Ecclesia</p>
+          <h2>Prepared for Eternity.</h2>
+          <p>
+            Since 2010, Ecclesia has carried an apostolic mandate to raise a
+            generation of worshippers who worship the Father in Spirit and in
+            Truth.
           </p>
-          <div className="mt-9 flex flex-wrap gap-4">
-            <ButtonLink href="/plan-your-visit">Plan your visit</ButtonLink>
-            <ButtonLink href="/service-times" variant="light">
-              Service times
+          <ButtonLink href="/about" variant="secondary">
+            Meet our community
+          </ButtonLink>
+        </div>
+      </section>
+
+      <Container className="py-16 sm:py-24">
+        <PlaceholderNotice />
+      </Container>
+
+      <section className="home-pathways">
+        <Container>
+          <div className="home-section-head">
+            <div>
+              <p className="home-kicker">Find your place</p>
+              <h2>
+                Life is better
+                <br />
+                together.
+              </h2>
+            </div>
+            <p>
+              Spaces to connect, serve and grow—whatever your age or season.
+            </p>
+          </div>
+          <div className="home-pathway-list">
+            {ministries.map((item, index) => (
+              <Link href={`/ministries/${item.slug}`} key={item.id}>
+                <span>0{index + 1}</span>
+                <strong>{item.name}</strong>
+                <p>{item.summary}</p>
+                <i aria-hidden="true">↗</i>
+              </Link>
+            ))}
+          </div>
+          <ButtonLink className="mt-10" href="/ministries" variant="light">
+            Explore all ministries
+          </ButtonLink>
+        </Container>
+      </section>
+
+      <section className="home-sermons">
+        <Container>
+          <div className="home-section-head">
+            <div>
+              <p className="home-kicker text-brand-primary">Latest messages</p>
+              <h2>
+                Truth that
+                <br />
+                travels with you.
+              </h2>
+            </div>
+            <ButtonLink href="/sermons" variant="secondary">
+              All sermons
             </ButtonLink>
+          </div>
+          <div className="home-sermon-grid">
+            {sermons.map((item, index) => (
+              <article key={item.id}>
+                <span className="home-sermon-number">0{index + 1}</span>
+                <p>{item.scriptureReference}</p>
+                <h3>
+                  <Link href={`/sermons/${item.slug}`}>{item.title}</Link>
+                </h3>
+                <div>
+                  <span>{item.speakerLabel}</span>
+                  <span aria-hidden="true">Read message →</span>
+                </div>
+              </article>
+            ))}
           </div>
         </Container>
       </section>
-      <Container className="py-16 sm:py-24">
-        <PlaceholderNotice />
-        <section className="mt-16">
-          <SectionHeading
-            eyebrow="Find your place"
-            title="Life together"
-            intro="Explore some of the ways people will be able to connect with our church community."
-          />
-          <div className="mt-9 grid gap-6 md:grid-cols-3">
-            {ministries.map((item) => (
-              <ListingCard
-                key={item.id}
-                href={`/ministries/${item.slug}`}
-                eyebrow="Ministry"
-                title={item.name}
-                summary={item.summary}
-              />
-            ))}
-          </div>
-        </section>
-        <section className="mt-24 grid gap-12 lg:grid-cols-[.8fr_1.2fr] lg:items-start">
-          <SectionHeading
-            eyebrow="This Sunday"
-            title={service?.name ?? 'Service times'}
-            intro="You are welcome here. Confirmed times, location and arrival information will be published before launch."
-          />
-          <div className="bg-cream rounded-2xl p-8">
-            <p className="text-forest-light text-sm font-bold tracking-widest uppercase">
-              {service?.dayOfWeek}
-            </p>
-            <p className="display-title mt-3 text-4xl font-bold">
-              {service?.startTime}
-            </p>
-            <p className="text-ink/65 mt-3">{service?.locationName}</p>
-            <ButtonLink
-              className="mt-7"
-              href="/plan-your-visit"
-              variant="secondary"
-            >
-              What to expect
+
+      <section className="home-events">
+        <Container>
+          <p className="home-kicker">What’s happening</p>
+          <div className="home-events-title">
+            <h2>
+              Come and
+              <br />
+              be part of it.
+            </h2>
+            <ButtonLink href="/events" variant="light">
+              View all events
             </ButtonLink>
           </div>
-        </section>
-        <section className="mt-24">
-          <SectionHeading eyebrow="Listen and reflect" title="Recent sermons" />
-          <div className="mt-9 grid gap-6 md:grid-cols-2">
-            {sermons.map((item) => (
-              <ListingCard
-                key={item.id}
-                href={`/sermons/${item.slug}`}
-                eyebrow={item.scriptureReference}
-                title={item.title}
-                summary={item.summary}
-                meta={item.speakerLabel}
-              />
-            ))}
-          </div>
-        </section>
-        <section className="mt-24">
-          <SectionHeading eyebrow="Coming together" title="Upcoming events" />
-          <div className="mt-9 grid gap-6 md:grid-cols-2">
+          <div className="home-event-list">
             {events.map((item) => (
-              <ListingCard
-                key={item.id}
-                href={`/events/${item.slug}`}
-                eyebrow="Event"
-                title={item.title}
-                summary={item.summary}
-                meta={item.locationName}
-              />
+              <article key={item.id}>
+                <div>
+                  <p>Upcoming gathering</p>
+                  <h3>
+                    <Link href={`/events/${item.slug}`}>{item.title}</Link>
+                  </h3>
+                </div>
+                <p>{item.summary}</p>
+                <span aria-hidden="true">↗</span>
+              </article>
             ))}
           </div>
-        </section>
-      </Container>
+        </Container>
+      </section>
+
+      <section className="home-visit">
+        <Container>
+          <div>
+            <p className="home-kicker text-brand-primary">Your first Sunday</p>
+            <h2>
+              Come as you are.
+              <br />
+              <span>Leave encouraged.</span>
+            </h2>
+            <p>
+              Everything you need to know about parking, children, what to wear
+              and what your first visit will feel like.
+            </p>
+            <ButtonLink href="/plan-your-visit">Plan your visit</ButtonLink>
+          </div>
+          <dl>
+            <div>
+              <dt>When</dt>
+              <dd>Sunday · {service?.startTime}</dd>
+            </div>
+            <div>
+              <dt>Where</dt>
+              <dd>
+                {service?.locationName}
+                <br />
+                Klipfontein Road, Athlone
+              </dd>
+            </div>
+            <div>
+              <dt>Questions</dt>
+              <dd>
+                <a href="mailto:info@ecclesia.org.za">info@ecclesia.org.za</a>
+              </dd>
+            </div>
+          </dl>
+        </Container>
+      </section>
     </>
   );
 }

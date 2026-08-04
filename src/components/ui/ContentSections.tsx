@@ -5,10 +5,13 @@ export function ContentSections({
   sections: readonly ContentSection[];
 }) {
   return (
-    <div className="border-ink/10 bg-ink/10 grid gap-px overflow-hidden rounded-2xl border md:grid-cols-2">
+    <div className="grid gap-0 md:grid-cols-2">
       {sections.map((section) => (
-        <section key={section.heading} className="bg-paper p-7 sm:p-9">
-          <h2 className="display-title text-2xl font-bold">
+        <section
+          key={section.heading}
+          className="border-ink/10 bg-paper border-t p-8 sm:p-12"
+        >
+          <h2 className="display-title text-3xl leading-tight font-bold">
             {section.heading}
           </h2>
           {section.body.map((paragraph) => (

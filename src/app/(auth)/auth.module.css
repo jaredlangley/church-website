@@ -1,0 +1,44 @@
+.shell {
+  min-height: 100vh;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 1.5rem;
+  padding: clamp(1.25rem, 4vw, 4rem);
+  background:
+    radial-gradient(circle at top, #e5f7f8 0, transparent 42%), #fafbfc;
+  color: #1f2937;
+}
+.brand {
+  color: #126c78;
+  font-weight: 750;
+  letter-spacing: 0.02em;
+}
+.brand a:focus-visible {
+  outline: 3px solid #1597a8;
+  outline-offset: 4px;
+}
+.card {
+  width: min(100%, 34rem);
+  border: 1px solid rgba(31, 41, 55, 0.1);
+  border-radius: 1.5rem;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 24px 70px rgba(31, 41, 55, 0.1);
+  padding: clamp(1.5rem, 5vw, 3rem);
+}
+.card h1 {
+  font-size: clamp(2rem, 7vw, 3.5rem);
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+.card p {
+  color: #6b7280;
+  line-height: 1.7;
+}
+.footerLink {
+  margin-top: 1.5rem;
+}
+.footerLink a {
+  color: #126c78;
+  font-weight: 650;
+}

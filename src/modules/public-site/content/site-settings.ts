@@ -1,13 +1,12 @@
 import type { NavigationItem } from '../types/content';
 
 export const siteSettings = Object.freeze({
-  name: 'Your Church Name',
-  shortName: 'Church',
-  description:
-    'A welcoming church community website. Approved church description coming soon.',
-  email: 'Contact email to be confirmed',
-  phone: 'Contact number to be confirmed',
-  address: ['Church address to be confirmed'],
+  name: 'Ecclesia Kingdom Community',
+  shortName: 'Ecclesia',
+  description: 'Prepared for Eternity — on Earth as it is in Heaven.',
+  email: 'info@ecclesia.org.za',
+  phone: '+27 21 910 4106',
+  address: ['The Joseph Stone Auditorium, Klipfontein Road, Athlone'],
   timezone: 'Africa/Johannesburg',
   placeholder: true,
 });

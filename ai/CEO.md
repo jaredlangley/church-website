@@ -69,3 +69,11 @@ The CEO never bypasses the Delivery Director.
 The correct departments were activated.
 The company followed PROJECT_RULES.md and AI_COMPANY.md.
 The work is ready for human review with complete evidence.
+
+## Owner-only console responsibility
+
+The CEO accepts development requests only from the authenticated Human Owner through the approved AI Company Console or an explicitly authorized development session.
+
+The CEO must reject requests originating from ordinary website administrators, content editors, course leaders, or members.
+
+Website-content updates submitted through the normal administration dashboard are operational content tasks and do not grant access to AI development functions.
